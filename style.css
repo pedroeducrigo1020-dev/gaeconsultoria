@@ -244,3 +244,16 @@ img,svg,video{max-width:100%;height:auto}
 /* menu: com 8 links, o menu completo só cabe acima de 1040px; abaixo disso vira botão "Menu" */
 .nav a{white-space:nowrap}
 @media(max-width:1040px){.nav{display:none}.menu{display:block}}
+
+.zoom-img {
+    width: 300px;
+    cursor: zoom-in;
+    transition: transform 0.3s ease;
+}
+
+.zoom-img.ampliada {
+    transform: scale(1.8);
+    cursor: zoom-out;
+    position: relative;
+    z-index: 10;
+}
