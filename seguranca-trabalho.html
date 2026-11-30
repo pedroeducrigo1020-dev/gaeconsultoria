@@ -25,10 +25,13 @@
         src="matriz-riscos.jpeg"
         class="zoom-img"
         alt="Matriz de riscos ambientais"
-        loading="lazy"
-        decoding="async"
-        onclick="ampliarImagem(this)"
+        onclick="abrirImagem(this)"
     >
+</div>
+
+<div id="lightbox" onclick="fecharImagem()">
+    <span class="fechar">&times;</span>
+    <img id="imagemAmpliada" src="" alt="Imagem ampliada">
 </div>
 
 <p style="margin-top:14px;font-size:.9rem">
