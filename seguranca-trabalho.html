@@ -51,5 +51,17 @@
         img.classList.toggle("ampliada");
     }
 </script>
-</body>
+<script>
+function abrirImagem(img) {
+    const lightbox = document.getElementById("lightbox");
+    const imagem = document.getElementById("imagemAmpliada");
+
+    imagem.src = img.src;
+    lightbox.classList.add("ativo");
+}
+
+function fecharImagem() {
+    document.getElementById("lightbox").classList.remove("ativo");
+}
+</script></body>
 </html>
