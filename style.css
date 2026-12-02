@@ -245,74 +245,18 @@ img,svg,video{max-width:100%;height:auto}
 .nav a{white-space:nowrap}
 @media(max-width:1040px){.nav{display:none}.menu{display:block}}
 
-.zoom-img {
-    width: 300px;
-    cursor: zoom-in;
-    transition: transform 0.3s ease;
-}
+/* ===== Imagens com zoom (lightbox em primeiro plano) ===== */
+.fig{width:100%;padding:0;margin:0;overflow:hidden}
+.fig img{display:block;width:100%;height:auto;object-fit:contain}
+.zoom-img{cursor:zoom-in}
+.zoom-img:focus-visible{outline:3px solid var(--moss);outline-offset:-3px}
+.dica-zoom{margin:14px 0 0;font-size:.9rem;color:var(--ink-soft)}
 
-.zoom-img.ampliada {
-    transform: scale(1.8);
-    cursor: zoom-out;
-    position: relative;
-    z-index: 10;
-}
-.fig {
-    width: 100%;
-    padding: 0;
-    margin: 0;
-    overflow: hidden;
-}
-
-.fig .zoom-img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    cursor: zoom-in;
-    transition: transform 0.3s ease;
-}
-
-.fig .zoom-img.ampliada {
-    transform: scale(1.5);
-    cursor: zoom-out;
-}
-.zoom-img {
-    width: 100%;
-    cursor: zoom-in;
-    display: block;
-}
-
-#lightbox {
-    display: none;
-    position: fixed;
-    z-index: 9999;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.9);
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-    box-sizing: border-box;
-}
-
-#lightbox img {
-    max-width: 95%;
-    max-height: 90vh;
-    object-fit: contain;
-}
-
-#lightbox.ativo {
-    display: flex;
-}
-
-.fechar {
-    position: absolute;
-    top: 20px;
-    right: 35px;
-    color: white;
-    font-size: 45px;
-    cursor: pointer;
-}
+#lightbox{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.92);cursor:zoom-out;overscroll-behavior:contain}
+#lightbox.ativo{display:flex;animation:lb-in .2s ease}
+#lightbox img{max-width:96vw;max-height:92vh;max-height:92dvh;width:auto;height:auto;object-fit:contain;background:#fff;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#lightbox .fechar{position:absolute;top:12px;right:18px;width:48px;height:48px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:34px;line-height:1;cursor:pointer}
+#lightbox .fechar:hover{background:rgba(255,255,255,.25)}
+body.lb-aberto{overflow:hidden}
+@keyframes lb-in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#lightbox.ativo{animation:none}}
